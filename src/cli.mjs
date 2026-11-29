@@ -63,10 +63,35 @@ function hasOnly(value, fields) {
     && Object.keys(value).every((key) => fields.includes(key));
 }
 
+function parseManifest(source) {
+  const manifest = JSON.parse(source);
+  const objects = [];
+  // JSON.parse validates the grammar. On that valid text, only a string
+  // followed by a colon is a member name, and quoted braces are inert.
+  const tokens = /[{}]|("(?:[^"\\]|\\.)*")(?:[ \t\r\n]*(:))?/gsu;
+  for (const match of source.matchAll(tokens)) {
+    const [token, name, colon] = match;
+    if (token === '{') {
+      objects.push(new Set());
+    } else if (token === '}') {
+      objects.pop();
+    } else if (colon) {
+      const property = JSON.parse(name);
+      const names = objects.at(-1);
+      if (names.has(property)) {
+        const line = source.slice(0, match.index).split(/\r\n|\r|\n/u).length;
+        throw new Error(`duplicate manifest property ${JSON.stringify(property)} at line ${line}`);
+      }
+      names.add(property);
+    }
+  }
+  return manifest;
+}
+
 export function buildReport(manifestPath) {
   const absolute = realpathSync(manifestPath);
   const raw = readLocal(absolute, manifestLimit);
-  const manifest = JSON.parse(text(raw, absolute));
+  const manifest = parseManifest(text(raw, absolute));
   if (!hasOnly(manifest, ['format', 'stages', 'allowUnexplainedReentry']) || manifest.format !== format
       || !Array.isArray(manifest.stages) || manifest.stages.length < 2 || manifest.stages.length > 16) {
     throw new Error(`expected a ${format} manifest with 2–16 stages`);
