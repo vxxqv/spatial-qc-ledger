@@ -10,4 +10,5 @@ authors:
 license: MIT
 repository-code: https://github.com/vxxqv/spatial-qc-ledger
 url: https://vxxqv.github.io/spatial-qc-ledger/
+doi: "10.5281/zenodo.24663023"
 abstract: Audit observed transitions of spatial spots across ordered exported quality-control rosters.
