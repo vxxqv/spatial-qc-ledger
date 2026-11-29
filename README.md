@@ -1,5 +1,7 @@
 # Spatial QC Ledger
 
+[![CI](https://github.com/vxxqv/spatial-qc-ledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vxxqv/spatial-qc-ledger/actions/workflows/ci.yml) [![Versioned Zenodo archive](https://zenodo.org/badge/DOI/10.5281/zenodo.24660464.svg)](https://doi.org/10.5281/zenodo.24660464)
+
 Find the stage where each spatial spot first stopped appearing. Spatial QC Ledger compares your exported spot rosters in a declared order and separates observed membership changes from the reasons your pipeline recorded.
 
 [Documentation and interactive example](https://vxxqv.github.io/spatial-qc-ledger/) · [Release downloads](https://github.com/vxxqv/spatial-qc-ledger/releases)
