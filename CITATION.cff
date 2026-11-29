@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: Cite the version that produced your spatial QC receipt and keep the pinned roster exports.
 title: Spatial QC Ledger
 type: software
-version: 0.1.1
+version: 0.1.2
 authors:
   - family-names: Patni
     given-names: Vivaan
@@ -10,5 +10,4 @@ authors:
 license: MIT
 repository-code: https://github.com/vxxqv/spatial-qc-ledger
 url: https://vxxqv.github.io/spatial-qc-ledger/
-doi: "10.5281/zenodo.24663023"
 abstract: Audit observed transitions of spatial spots across ordered exported quality-control rosters.
