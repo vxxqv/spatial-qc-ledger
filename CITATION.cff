@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: Cite the version that produced your spatial QC receipt and keep the pinned roster exports.
 title: Spatial QC Ledger
 type: software
-version: 0.1.2
+version: 0.1.3
 authors:
   - family-names: Patni
     given-names: Vivaan

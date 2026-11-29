@@ -11,7 +11,7 @@ Find the stage where each spatial spot first stopped appearing. Spatial QC Ledge
 Requires Node.js 22 or newer. The package has no runtime dependencies.
 
 ```sh
-npm install --global https://github.com/vxxqv/spatial-qc-ledger/releases/download/v0.1.2/spatial-qc-ledger-0.1.2.tgz
+npm install --global https://github.com/vxxqv/spatial-qc-ledger/releases/download/v0.1.3/spatial-qc-ledger-0.1.3.tgz
 spatial-qc-ledger --version
 ```
 
