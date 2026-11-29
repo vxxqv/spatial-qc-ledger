@@ -84,7 +84,7 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
-          packages: https://bioconductor.org/packages/3.23/bioc/src/contrib/SpatialExperiment_1.22.0.tar.gz
+          packages: SpatialExperiment=url::https://bioconductor.org/packages/3.23/bioc/src/contrib/SpatialExperiment_1.22.0.tar.gz
           dependencies: '"hard"'
           install-pandoc: false
           install-quarto: false
