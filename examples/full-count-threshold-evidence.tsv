@@ -1,0 +1,2 @@
+sample_id	spot_id	event	reason
+slice-a	spot-3	exit	Declared UMI total exceeds the synthetic maximum

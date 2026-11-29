@@ -1,0 +1,9 @@
+{
+  "format": "spatial-qc-ledger/manifest-v1",
+  "stages": [
+    { "id": "count-summary", "roster": "count-summary.tsv" },
+    { "id": "shared-inputs", "roster": "shared-inputs.tsv", "evidence": "shared-inputs-evidence.tsv" },
+    { "id": "full-count-threshold", "roster": "full-count-threshold.tsv", "evidence": "full-count-threshold-evidence.tsv" },
+    { "id": "selected-feature-threshold", "roster": "selected-feature-threshold.tsv", "evidence": "selected-feature-threshold-evidence.tsv" }
+  ]
+}

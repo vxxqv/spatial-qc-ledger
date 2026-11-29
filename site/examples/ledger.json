@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "stages": [
+    {
+      "id": "count-summary",
+      "rows": 6
+    },
+    {
+      "id": "shared-inputs",
+      "rows": 5
+    },
+    {
+      "id": "full-count-threshold",
+      "rows": 4
+    },
+    {
+      "id": "selected-feature-threshold",
+      "rows": 2
+    }
+  ],
+  "transitions": [
+    {
+      "from": "count-summary",
+      "to": "shared-inputs",
+      "retained": 5,
+      "exited": 1,
+      "reentered": 0,
+      "lateEntries": 0,
+      "unknownExits": 0,
+      "unknownReentries": 0
+    },
+    {
+      "from": "shared-inputs",
+      "to": "full-count-threshold",
+      "retained": 4,
+      "exited": 1,
+      "reentered": 0,
+      "lateEntries": 0,
+      "unknownExits": 0,
+      "unknownReentries": 0
+    },
+    {
+      "from": "full-count-threshold",
+      "to": "selected-feature-threshold",
+      "retained": 2,
+      "exited": 2,
+      "reentered": 0,
+      "lateEntries": 0,
+      "unknownExits": 0,
+      "unknownReentries": 0
+    }
+  ],
+  "spots": [
+    {
+      "sampleId": "slice-a",
+      "spotId": "spot-1",
+      "firstStage": "count-summary",
+      "firstExit": {
+        "kind": "exit",
+        "from": "full-count-threshold",
+        "to": "selected-feature-threshold",
+        "reason": "Selected-feature total is below the declared minimum",
+        "evidenceRow": 2
+      },
+      "events": [
+        {
+          "kind": "exit",
+          "from": "full-count-threshold",
+          "to": "selected-feature-threshold",
+          "reason": "Selected-feature total is below the declared minimum",
+          "evidenceRow": 2
+        }
+      ]
+    },
+    {
+      "sampleId": "slice-a",
+      "spotId": "spot-2",
+      "firstStage": "count-summary",
+      "firstExit": {
+        "kind": "exit",
+        "from": "full-count-threshold",
+        "to": "selected-feature-threshold",
+        "reason": "Selected-feature total is below the declared minimum",
+        "evidenceRow": 3
+      },
+      "events": [
+        {
+          "kind": "exit",
+          "from": "full-count-threshold",
+          "to": "selected-feature-threshold",
+          "reason": "Selected-feature total is below the declared minimum",
+          "evidenceRow": 3
+        }
+      ]
+    },
+    {
+      "sampleId": "slice-a",
+      "spotId": "spot-3",
+      "firstStage": "count-summary",
+      "firstExit": {
+        "kind": "exit",
+        "from": "shared-inputs",
+        "to": "full-count-threshold",
+        "reason": "Declared UMI total exceeds the synthetic maximum",
+        "evidenceRow": 2
+      },
+      "events": [
+        {
+          "kind": "exit",
+          "from": "shared-inputs",
+          "to": "full-count-threshold",
+          "reason": "Declared UMI total exceeds the synthetic maximum",
+          "evidenceRow": 2
+        }
+      ]
+    },
+    {
+      "sampleId": "slice-a",
+      "spotId": "spot-4",
+      "firstStage": "count-summary",
+      "firstExit": {
+        "kind": "exit",
+        "from": "count-summary",
+        "to": "shared-inputs",
+        "reason": "Missing coordinate and declared UMI rows",
+        "evidenceRow": 2
+      },
+      "events": [
+        {
+          "kind": "exit",
+          "from": "count-summary",
+          "to": "shared-inputs",
+          "reason": "Missing coordinate and declared UMI rows",
+          "evidenceRow": 2
+        }
+      ]
+    },
+    {
+      "sampleId": "slice-b",
+      "spotId": "spot-1",
+      "firstStage": "count-summary",
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "sampleId": "slice-b",
+      "spotId": "spot-2",
+      "firstStage": "count-summary",
+      "firstExit": null,
+      "events": []
+    }
+  ],
+  "sourceManifestSha256": "279976f8f29f492e2ce02695a9566f6931cb73e205343f9dbb89ae6f429100b3",
+  "sourceFiles": [
+    {
+      "stageId": "count-summary",
+      "rosterSha256": "5b408c333a1cb8c52dcbbb8f746b9ffd9703b6ca846d835eaa53d680379e5380"
+    },
+    {
+      "stageId": "shared-inputs",
+      "rosterSha256": "ea1d97c9d0b0eb549cb48a7aa363cd3d0a634c2c636f81262dbbf3e0b7dc95d9",
+      "evidenceSha256": "25a6209f1ff184432639cda42a0e71592279ff9ea52708eb58ff14b04bb5e4ef"
+    },
+    {
+      "stageId": "full-count-threshold",
+      "rosterSha256": "1f7c2aa966d9d2c458d64da1bac761012099069d1b42ca37175c784b658abd1b",
+      "evidenceSha256": "fd557cf18990c1ac2de55aafdb145bb1c72ad016beca05a5376cf8a870d4fd4d"
+    },
+    {
+      "stageId": "selected-feature-threshold",
+      "rosterSha256": "c5ea1f990a32528c54acb7174772835856f3a99c732d58bff4290deab9cbe3cf",
+      "evidenceSha256": "983f8b44a8e2fa8c847e06b273fd5e91b913ba3a413cd5ceeafc2350016e0f64"
+    }
+  ]
+}

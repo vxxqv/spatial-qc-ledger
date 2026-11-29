@@ -1,0 +1,2 @@
+sample_id	spot_id	event	reason
+slice-a	spot-4	exit	Missing coordinate and declared UMI rows
