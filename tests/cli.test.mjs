@@ -81,3 +81,41 @@ test('rejects unexpected manifest fields, path traversal, and broken source enco
   assert.equal(bad.stdout, '');
   assert.match(bad.stderr, /local .*\.tsv filenames/u);
 });
+
+test('audit and verify reject repeated manifest properties before reading stage files', (t) => {
+  const dir = scratch(t);
+  const manifest = join(dir, 'pipeline.json');
+  const report = join(dir, 'ledger.json');
+  const args = ['--manifest', manifest];
+  const cases = [
+    [String.raw`"allowUnexplainedReentry": false, "allowUnexplainedReentr\u0079": true,`,
+      '{"id":"raw","roster":"absent.tsv"}', 'allowUnexplainedReentry'],
+    ['', '{"id":"raw","roster":"absent.tsv","roster":"other.tsv"}', 'roster'],
+  ];
+  for (const [policy, firstStage, name] of cases) {
+    writeFileSync(manifest, `{"format":"spatial-qc-ledger/manifest-v1",${policy}
+      "stages":[${firstStage},{"id":"reviewed","roster":"other.tsv"}]}`);
+    const audit = collect(['audit', ...args, '--output', report]);
+    const replay = collect(['verify', ...args, '--report', report]);
+    for (const result of [audit, replay]) {
+      assert.equal(result.status, 2);
+      assert.equal(result.stdout, '');
+      assert.match(result.stderr, new RegExp(`duplicate manifest property "${name}"`, 'u'));
+    }
+    assert.deepEqual(readdirSync(dir), ['pipeline.json']);
+  }
+});
+
+test('manifest property checks ignore quoted braces and repeated names in separate stages', (t) => {
+  const dir = scratch(t);
+  const manifest = join(dir, 'pipeline.json');
+  const roster = 'sample_id\tspot_id\nS\t01\n';
+  writeFileSync(join(dir, 'a.tsv'), roster);
+  writeFileSync(join(dir, 'b.tsv'), roster);
+  writeFileSync(manifest, String.raw`{"format":"spatial-qc-ledger/manifest-v1","stages":[
+    {"i\u0064":"raw\"roster\":{old}","roster":"a.tsv"},
+    {"id":"checked\\results","roster":"b.tsv"}]}`);
+  const result = collect(['audit', '--manifest', manifest]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).stages.map(({ id }) => id), ['raw"roster":{old}', 'checked\\results']);
+});
