@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Trace sample and spot IDs across ordered spatial QC exports. Find the first exit and inspect the evidence in a local ledger.">
+  <meta name="theme-color" content="#132745">
+  <title>Spatial QC Ledger</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./viewer.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="shell header">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Spatial QC Ledger</a>
+      <nav aria-label="Main navigation"><a href="#ledger">Ledger</a><a href="#guide">CLI guide</a></nav>
+    </div>
+    <section class="shell hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Find where a spot left the run.</h1>
+        <p>Follow the same sample and spot IDs across exported spatial QC stages. Open a ledger to see what disappeared, what returned and what evidence was recorded.</p>
+      </div>
+      <a class="hero-link" href="#ledger">Inspect a ledger <span aria-hidden="true">↓</span></a>
+    </section>
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <section class="viewer" id="ledger" aria-labelledby="ledger-title">
+      <div class="viewer-head">
+        <div>
+          <h2 id="ledger-title">Stage ledger</h2>
+          <p id="source-name">Open a saved JSON report or load the worked example.</p>
+        </div>
+        <div class="viewer-actions">
+          <button type="button" id="open-ledger" class="primary" aria-describedby="file-note">Open ledger</button>
+          <input id="ledger-file" type="file" accept=".json,application/json" hidden>
+          <button type="button" id="open-example">Load example</button>
+          <p id="file-note">Selected files stay in this browser.</p>
+        </div>
+      </div>
+      <p class="notice" id="notice" role="status"></p>
+      <noscript><p class="notice">Enable JavaScript to open a ledger. The CLI guide is available below.</p></noscript>
+      <p id="empty" class="blank">The viewer opens reports from <code>spatial-qc-ledger audit</code>.</p>
+
+      <div id="report" hidden>
+        <section class="overview" aria-labelledby="overview-title">
+          <h3 id="overview-title">Observed stages</h3>
+          <p>Counts are sample–spot pairs in each exported roster.</p>
+          <ol id="stage-list" class="stages"></ol>
+        </section>
+
+        <section id="transition-panel" class="transitions" aria-labelledby="transition-title" hidden>
+          <div class="transition-controls">
+            <div>
+              <h3 id="transition-title">Transition</h3>
+              <label for="transition-select">Destination stage</label>
+              <select id="transition-select"></select>
+            </div>
+            <button id="show-transition-spots" type="button">Find affected spots</button>
+          </div>
+          <div class="transition-results" aria-live="polite">
+            <p id="transition-path"></p>
+            <dl id="transition-metrics"></dl>
+            <p id="unknown-summary"></p>
+          </div>
+        </section>
+
+        <section id="histories" class="histories" aria-labelledby="history-title">
+          <div class="history-head">
+            <div>
+              <h3 id="history-title" tabindex="-1">Spot histories</h3>
+              <p>Select a pair to open its recorded events.</p>
+            </div>
+            <div class="filter-bar">
+              <div>
+                <label for="spot-search">Find a sample or spot</label>
+                <input id="spot-search" type="search" autocomplete="off" maxlength="256" placeholder="e.g. slice-a or spot-1">
+              </div>
+              <div>
+                <label for="event-filter">Show</label>
+                <select id="event-filter">
+                  <option value="all">All histories</option>
+                  <option value="exited">With an exit</option>
+                  <option value="unknown">With missing evidence</option>
+                  <option id="transition-filter" value="transition" hidden>Affected in selected transition</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="history-list"></div>
+          <p id="empty-histories" class="blank" hidden>No spot histories match this filter.</p>
+          <div class="history-foot">
+            <p id="visible-range" role="status"></p>
+            <div class="page-controls">
+              <button id="previous" type="button" aria-label="Previous page">Previous</button>
+              <button id="next" type="button" aria-label="Next page">Next</button>
+            </div>
+          </div>
+        </section>
+        <details id="provenance" class="provenance" hidden>
+          <summary>Source fingerprints</summary>
+          <dl id="source-fingerprints"></dl>
+        </details>
+      </div>
+    </section>
+
+    <section id="guide" class="guide" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <h2 id="guide-title">Make a ledger</h2>
+        <p>Export the sample and spot IDs at each checkpoint and list the stage files in one manifest, in processing order.</p>
+      </div>
+      <div class="guide-sections">
+        <section aria-labelledby="inputs-title">
+          <h3 id="inputs-title">Prepare stage inventories</h3>
+          <p>Each roster TSV supplies <code>sample_id</code> and <code>spot_id</code>. The pair identifies the spot, so two samples can use the same local spot ID. A stage can include a separate evidence TSV for recorded exits and returns.</p>
+        </section>
+        <section aria-labelledby="audit-title">
+          <h3 id="audit-title">Generate the report</h3>
+          <pre><code>spatial-qc-ledger audit --manifest examples/pipeline.json --output ledger.json</code></pre>
+          <p>Open <code>ledger.json</code> above. The viewer accepts reports up to 32 MiB.</p>
+          <p>A valid audit exits with status <code>0</code>. Add <code>--fail-on-unknown</code> to exit with status <code>1</code> if an exit or reentry lacks a declared reason. Invalid input exits with status <code>2</code>.</p>
+        </section>
+        <section aria-labelledby="verify-title">
+          <h3 id="verify-title">Replay the audit</h3>
+          <pre><code>spatial-qc-ledger verify --manifest examples/pipeline.json --report ledger.json</code></pre>
+          <p>The CLI verifies a saved report using the source manifest and its local files. The viewer displays the recorded transitions and source fingerprints.</p>
+        </section>
+        <section aria-labelledby="semantics-title">
+          <h3 id="semantics-title">Interpret exits and returns</h3>
+          <p>An exit means a pair was present in one roster and absent in the next. A reentry means a previously observed pair returns. A late entry is a pair first seen after the initial stage. When transition evidence is missing, its reason stays unknown.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">Spatial QC Ledger</footer>
+</body>
+</html>
