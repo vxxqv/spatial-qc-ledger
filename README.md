@@ -42,4 +42,5 @@ The ledger audits flat, explicitly exported membership tables. It uses caller-pr
 - [Input and report schema](docs/format.md)
 - [Base R export and independent check](integrations/r/README.md)
 - [Export rosters from Bioconductor SpatialExperiment objects](integrations/r/spatialexperiment/README.md)
+- [Versioned source archive for 0.1.3](https://doi.org/10.5281/zenodo.24664016)
 - [License](LICENSE) · [Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
