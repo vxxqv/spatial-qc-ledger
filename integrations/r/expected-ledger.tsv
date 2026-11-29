@@ -1,0 +1,8 @@
+sample_id	spot_id	in_counts	in_coordinates	in_nUMI	shared	raw_gate	selected_gate	umi_disagrees	first_exclusion
+slice-a	spot-1	TRUE	TRUE	TRUE	TRUE	TRUE	FALSE	FALSE	selected_count_below_min
+slice-a	spot-2	TRUE	TRUE	TRUE	TRUE	TRUE	FALSE	FALSE	selected_count_below_min
+slice-a	spot-3	TRUE	TRUE	TRUE	TRUE	FALSE	FALSE	FALSE	umi_above_max
+slice-a	spot-4	TRUE	FALSE	FALSE	FALSE	FALSE	FALSE	FALSE	missing_coordinates,nUMI
+slice-a	spot-9	FALSE	TRUE	FALSE	FALSE	FALSE	FALSE	FALSE	missing_counts,nUMI
+slice-b	spot-1	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE	FALSE	retained
+slice-b	spot-2	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE	TRUE	retained

@@ -1,0 +1,7 @@
+sample_id	spot_id	full_count_sum	selected_count_sum
+slice-a	spot-1	11	1
+slice-a	spot-2	10	0
+slice-a	spot-3	16	6
+slice-a	spot-4	12	2
+slice-b	spot-1	12	2
+slice-b	spot-2	13	3
