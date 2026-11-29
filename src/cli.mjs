@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { closeSync, constants, fstatSync, openSync, readSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readFileSync, readSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseArgs, TextDecoder } from 'node:util';
 import { reconcile } from './ledger.mjs';
@@ -161,7 +161,8 @@ export function run(args, stdout = process.stdout, stderr = process.stderr) {
       return command ? 0 : 2;
     }
     if (command === '--version' && rest.length === 0) {
-      stdout.write('spatial-qc-ledger 0.1.1\n');
+      const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+      stdout.write(`spatial-qc-ledger ${version}\n`);
       return 0;
     }
     const options = { manifest: { type: 'string' } };
