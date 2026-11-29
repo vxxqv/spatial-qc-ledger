@@ -1,6 +1,6 @@
 {
   "name": "spatial-qc-ledger",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Audit the observed movement of spatial spot IDs across exported quality-control stages",
   "type": "module",
   "engines": { "node": ">=22" },

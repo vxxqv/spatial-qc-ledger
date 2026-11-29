@@ -136,7 +136,7 @@ export function run(args, stdout = process.stdout, stderr = process.stderr) {
       return command ? 0 : 2;
     }
     if (command === '--version' && rest.length === 0) {
-      stdout.write('spatial-qc-ledger 0.1.0\n');
+      stdout.write('spatial-qc-ledger 0.1.1\n');
       return 0;
     }
     const options = { manifest: { type: 'string' } };
