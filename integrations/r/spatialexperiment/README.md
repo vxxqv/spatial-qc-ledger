@@ -22,6 +22,8 @@ node integrations/r/spatialexperiment/check-receipt.mjs build/spatialexperiment-
 
 The first stage has four spots and the reordered second stage has two. Spot `001` stays present in each of samples `01` and `02`. The exit of `01`/`002` has an explicit reason from `after-evidence.tsv`. The exit of `02`/`003` has a null reason. `verify` replays the same manifest, rosters, and evidence and compares the receipt byte for byte. The last command checks the expected counts, keys, and reasons separately.
 
+The [CI workflow](../../../.github/workflows/ci.yml) runs these checks from source with R 4.6.1, Bioconductor 3.23, SpatialExperiment 1.22.0, and Node.js 24. It also checks that `audit --fail-on-unknown` writes a replayable receipt and exits `1` for the undocumented exit.
+
 ## Export your stages
 
 Record stable sample and spot IDs in `colData()` before subsetting, reordering, or renaming observations. Use the same identity columns in each stage. Keep identifiers as character strings, especially when they have leading zeros. If existing barcodes are observation column names, copy them into a `colData()` column before changing names, after checking they are stable within each sample.

@@ -63,3 +63,43 @@ jobs:
           r-version: release
       - run: Rscript --vanilla integrations/r/export-pilot.R integrations/r build/independent
       - run: node integrations/r/check-exports.mjs build/independent
+
+  spatialexperiment-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      R_BIOC_VERSION: '3.23'
+      R_BIOC_MIRROR: https://bioconductor.org
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: '4.6.1'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          packages: https://bioconductor.org/packages/3.23/bioc/src/contrib/SpatialExperiment_1.22.0.tar.gz
+          dependencies: '"hard"'
+          install-pandoc: false
+          install-quarto: false
+      - name: Check native roster exports and replay their receipt
+        shell: bash
+        run: |
+          Rscript --vanilla -e 'stopifnot(getRversion() == "4.6.1", packageVersion("SpatialExperiment") == "1.22.0")'
+          Rscript --vanilla integrations/r/spatialexperiment/check-roster.R
+
+          work=$(mktemp -d "$RUNNER_TEMP/spatialexperiment.XXXXXXXX")
+          Rscript --vanilla integrations/r/spatialexperiment/example.R "$work/exports"
+          manifest="$work/exports/pipeline.json"
+          receipt="$work/exports/ledger.json"
+          status=0
+          node bin/spatial-qc-ledger.mjs audit --manifest "$manifest" --output "$receipt" --fail-on-unknown || status=$?
+          test "$status" -eq 1
+          node bin/spatial-qc-ledger.mjs verify --manifest "$manifest" --report "$receipt"
+          node integrations/r/spatialexperiment/check-receipt.mjs "$receipt"
