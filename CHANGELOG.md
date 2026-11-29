@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Report the packaged version when you run `--version`.
+- Keep the installation guide aligned with the current release downloads.
+
 ## 0.1.2
 
 - Reject duplicate JSON properties before auditing or verifying a stage manifest. The error names the repeated property and its line.

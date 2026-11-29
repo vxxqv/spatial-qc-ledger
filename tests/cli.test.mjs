@@ -26,6 +26,11 @@ function scratch(t) {
   return dir;
 }
 
+test('the CLI reports the package version', () => {
+  const { version } = JSON.parse(readFileSync(fixturePath('package.json'), 'utf8'));
+  assert.deepEqual(collect(['--version']), { status: 0, stdout: `spatial-qc-ledger ${version}\n`, stderr: '' });
+});
+
 test('the shipped browser receipt reproduces the independent R exports byte for byte', () => {
   const manifest = fixturePath('examples/pipeline.json');
   const report = fixturePath('site/examples/ledger.json');
