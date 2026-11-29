@@ -1,0 +1,17 @@
+{
+  "name": "spatial-qc-ledger",
+  "version": "0.1.0",
+  "description": "Audit the observed movement of spatial spot IDs across exported quality-control stages",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "spatial-qc-ledger": "./bin/spatial-qc-ledger.mjs" },
+  "exports": "./src/ledger.mjs",
+  "files": ["bin", "src", "examples", "docs", "integrations/r", "site", "CITATION.cff", "SECURITY.md"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["bioinformatics", "spatial-transcriptomics", "quality-control", "provenance", "reproducibility"],
+  "repository": { "type": "git", "url": "git+https://github.com/vxxqv/spatial-qc-ledger.git" },
+  "homepage": "https://vxxqv.github.io/spatial-qc-ledger/",
+  "bugs": { "url": "https://github.com/vxxqv/spatial-qc-ledger/issues" },
+  "author": "Vivaan Patni",
+  "license": "MIT"
+}
