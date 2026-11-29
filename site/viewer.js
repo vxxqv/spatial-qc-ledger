@@ -3,6 +3,7 @@
 const MAX_BYTES = 32 * 1024 * 1024;
 const PAGE_SIZE = 20;
 const labels = { exit: "Exit", reentry: "Reentry", late_entry: "Late entry" };
+const transitionFilters = new Set(["transition", "transition-unknown"]);
 const metrics = [
   ["retained", "Retained"],
   ["exited", "Exited"],
@@ -49,6 +50,10 @@ function readEvent(event, stageIds) {
   };
 }
 
+function hasMissingEvidence(event) {
+  return event.kind !== "late_entry" && event.reason === null;
+}
+
 function readReport(text) {
   let raw;
   try {
@@ -88,7 +93,7 @@ function readReport(text) {
       sample, id, firstStage: spot.firstStage,
       firstExit: spot.firstExit == null ? null : readEvent(spot.firstExit, stageIds),
       events,
-      missingEvidence: events.some((event) => event.kind !== "late_entry" && event.reason === null),
+      missingEvidence: events.some(hasMissingEvidence),
       search: [sample.toLowerCase(), id.toLowerCase()],
     };
   });
@@ -129,6 +134,7 @@ function renderTransition() {
   const reentryUnit = transition.unknownReentries === 1 ? "reentry" : "reentries";
   unknown.textContent = `Unknown reasons · ${number.format(transition.unknownExits)} ${exitUnit}, ${number.format(transition.unknownReentries)} ${reentryUnit}`;
   el("show-transition-spots").disabled = transition.values.slice(1).every(([, count]) => count === 0);
+  el("show-transition-unknown").disabled = !missing;
 }
 
 function renderSpot(spot) {
@@ -149,7 +155,7 @@ function renderSpot(spot) {
   if (!count) body.append(make("li", "No transition events were recorded for this pair.", "no-events"));
   for (const event of spot.events) {
     const node = make("li", "", "event");
-    const missing = event.kind !== "late_entry" && event.reason === null;
+    const missing = hasMissingEvidence(event);
     node.toggleAttribute("data-missing", missing);
     node.append(make("h4", `${labels[event.kind]} · ${transitionLabel(event)}`));
     if (event.reason) node.append(make("p", event.reason));
@@ -161,20 +167,35 @@ function renderSpot(spot) {
   return card;
 }
 
+function filterHistories(spots, mode, search, transition) {
+  return spots.filter((spot) => {
+    if (search && !spot.search.some((key) => key.includes(search))) return false;
+    if (mode === "exited") return spot.firstExit !== null;
+    if (mode === "unknown") return spot.missingEvidence;
+    if (transitionFilters.has(mode)) {
+      return transition && spot.events.some((event) =>
+        event.from === transition.from && event.to === transition.to &&
+        (mode !== "transition-unknown" || hasMissingEvidence(event)));
+    }
+    return true;
+  });
+}
+
 function renderHistories() {
   if (!active) return;
   const mode = el("event-filter").value;
   const search = el("spot-search").value.trim().toLowerCase();
   const transition = transitionSelected();
-  const filtered = active.spots.filter((spot) => {
-    if (search && !spot.search.some((key) => key.includes(search))) return false;
-    if (mode === "exited") return spot.firstExit !== null;
-    if (mode === "unknown") return spot.missingEvidence;
-    if (mode === "transition") {
-      return transition && spot.events.some(({ from, to }) => from === transition.from && to === transition.to);
-    }
-    return true;
-  });
+  const instruction = el("history-instruction");
+  if (transitionFilters.has(mode) && transition) {
+    const scope = mode === "transition-unknown" ? "Missing evidence" : "Affected pairs";
+    instruction.textContent = `${scope} in ${transitionLabel(transition)}. Select a pair to open its recorded events.`;
+  } else if (mode === "unknown") {
+    instruction.textContent = "Missing evidence across all transitions. Select a pair to open its recorded events.";
+  } else {
+    instruction.textContent = "Select a pair to open its recorded events.";
+  }
+  const filtered = filterHistories(active.spots, mode, search, transition);
   const offset = pageIndex * PAGE_SIZE;
   const page = filtered.slice(offset, offset + PAGE_SIZE);
   el("history-list").replaceChildren(...page.map(renderSpot));
@@ -207,6 +228,7 @@ function showReport(report, name) {
   el("transition-select").replaceChildren(...choices);
   el("transition-panel").hidden = choices.length === 0;
   el("transition-filter").hidden = choices.length === 0;
+  el("transition-unknown-filter").hidden = choices.length === 0;
   el("event-filter").value = "all";
   el("spot-search").value = "";
   el("report").hidden = false;
@@ -263,17 +285,20 @@ function resetHistory() {
   renderHistories();
 }
 
-el("open-example").addEventListener("click", () => loadExample());
-el("transition-select").addEventListener("change", () => {
-  renderTransition();
-  if (el("event-filter").value === "transition") resetHistory();
-});
-el("show-transition-spots").addEventListener("click", () => {
-  el("event-filter").value = "transition";
+function showSelectedTransition(mode) {
+  el("event-filter").value = mode;
   el("spot-search").value = "";
   resetHistory();
   el("history-title").focus();
+}
+
+el("open-example").addEventListener("click", () => loadExample());
+el("transition-select").addEventListener("change", () => {
+  renderTransition();
+  if (transitionFilters.has(el("event-filter").value)) resetHistory();
 });
+el("show-transition-spots").addEventListener("click", () => showSelectedTransition("transition"));
+el("show-transition-unknown").addEventListener("click", () => showSelectedTransition("transition-unknown"));
 el("spot-search").addEventListener("input", resetHistory);
 el("event-filter").addEventListener("change", resetHistory);
 el("previous").addEventListener("click", () => { pageIndex -= 1; renderHistories(); });
