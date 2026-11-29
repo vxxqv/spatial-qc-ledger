@@ -1,6 +1,6 @@
 # Spatial QC Ledger
 
-[![CI](https://github.com/vxxqv/spatial-qc-ledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vxxqv/spatial-qc-ledger/actions/workflows/ci.yml) [![Versioned Zenodo archive](https://zenodo.org/badge/DOI/10.5281/zenodo.24660464.svg)](https://doi.org/10.5281/zenodo.24660464)
+[![CI](https://github.com/vxxqv/spatial-qc-ledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vxxqv/spatial-qc-ledger/actions/workflows/ci.yml) [![Zenodo archive for v0.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.24660464.svg)](https://doi.org/10.5281/zenodo.24660464)
 
 Find the stage where each spatial spot first stopped appearing. Spatial QC Ledger compares your exported spot rosters in a declared order and separates observed membership changes from the reasons your pipeline recorded.
 
@@ -11,7 +11,7 @@ Find the stage where each spatial spot first stopped appearing. Spatial QC Ledge
 Requires Node.js 22 or newer. The package has no runtime dependencies.
 
 ```sh
-npm install --global https://github.com/vxxqv/spatial-qc-ledger/releases/download/v0.1.0/spatial-qc-ledger-0.1.0.tgz
+npm install --global https://github.com/vxxqv/spatial-qc-ledger/releases/download/v0.1.1/spatial-qc-ledger-0.1.1.tgz
 spatial-qc-ledger --version
 ```
 
