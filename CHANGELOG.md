@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Verify native SpatialExperiment roster exports in CI using the pinned R package reference.
+- Show the exact native export setup alongside the existing receipt replay.
+
 ## 0.1.3
 
 - Report the packaged version when you run `--version`.
