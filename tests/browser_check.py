@@ -57,6 +57,7 @@ def check_viewer(browser, url, ledger, colors):
     spots = page.locator("#history-list .spot-name")
     totals = page.locator("#transition-metrics dd")
     expect(page.locator("#stage-list .stage-count strong")).to_have_text(["6", "5", "4", "2"])
+    expect(page.locator("#balance-summary")).to_contain_text("5 of 6 retained")
     expect(find_missing).to_be_disabled()
 
     with page.expect_file_chooser() as picker:
@@ -65,6 +66,7 @@ def check_viewer(browser, url, ledger, colors):
     expect(page.locator("#source-name")).to_contain_text(ledger.name)
     press(page, transition, "End")
     expect(page.locator("#unknown-summary")).to_have_text("Unknown reasons · 1 exit, 0 reentries")
+    expect(page.locator("#balance-summary")).to_contain_text("2 of 4 retained · Net change -2")
     before = totals.all_text_contents()
 
     press(page, find_missing, "Enter")
@@ -80,6 +82,7 @@ def check_viewer(browser, url, ledger, colors):
     press(page, transition, "Home")
     expect(spots).to_have_text(["spot-4slice-a"])
     page.keyboard.press("ArrowDown")
+    expect(page.locator("#balance-summary")).to_contain_text("4 of 5 retained")
     expect(find_missing).to_be_disabled()
     expect(page.locator("#visible-range")).to_have_text("0 matching pairs")
     press(page, mode, "Home")
