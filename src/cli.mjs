@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, openSync, readFileSync, readSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseArgs, TextDecoder } from 'node:util';
+import { stageSummary } from './summary.mjs';
+import { summaryTsv } from './summary-tsv.mjs';
 import { reconcile } from './ledger.mjs';
 
 const manifestLimit = 128 * 1024;
@@ -148,6 +150,7 @@ function writeFresh(path, data) {
 }
 
 const usage = `Usage: spatial-qc-ledger audit --manifest pipeline.json [--output ledger.json] [--fail-on-unknown]
+       spatial-qc-ledger summary --manifest pipeline.json [--format json|tsv] [--output FILE] [--fail-on-unknown]
        spatial-qc-ledger verify --manifest pipeline.json --report ledger.json
        spatial-qc-ledger --version
 
@@ -166,14 +169,19 @@ export function run(args, stdout = process.stdout, stderr = process.stderr) {
       return 0;
     }
     const options = { manifest: { type: 'string' } };
-    if (command === 'audit') Object.assign(options, { output: { type: 'string' }, 'fail-on-unknown': { type: 'boolean' } });
+    if (command === 'audit' || command === 'summary') Object.assign(options, { output: { type: 'string' }, 'fail-on-unknown': { type: 'boolean' } });
     else if (command === 'verify') options.report = { type: 'string' };
     else throw new Error(`unknown command ${command}`);
+    if (command === 'summary') options.format = { type: 'string', default: 'json' };
     const { values } = parseArgs({ args: rest, options, strict: true });
     if (!values.manifest) throw new Error('provide --manifest');
     if (command === 'verify' && !values.report) throw new Error('provide --report');
+    if (command === 'summary' && !['json', 'tsv'].includes(values.format)) {
+      throw new Error('summary format must be json or tsv');
+    }
     const ledger = buildReport(values.manifest);
-    const data = encode(ledger);
+    const report = command === 'summary' ? stageSummary(ledger) : ledger;
+    const data = values.format === 'tsv' ? Buffer.from(summaryTsv(report)) : encode(report);
     if (command === 'verify') {
       if (!readLocal(values.report, reportLimit).equals(data)) {
         throw new Error('saved receipt differs from the ledger reproduced from these inputs');
