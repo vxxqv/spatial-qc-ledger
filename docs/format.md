@@ -21,3 +21,7 @@ For incoming evidence the exact required headers are `sample_id`, `spot_id`, `ev
 A spot is retained when it appears in both consecutive rosters. A late entry has never appeared in any preceding roster. A reentry appears after at least one observed absence. `firstExit` remains unchanged across later reentries and exits. The counts satisfy `previous = retained + exited` and `next = retained + reentered + lateEntries` at every transition.
 
 Input limits are 2–16 stages, 64 MiB of stage files combined, a 128 KiB manifest, and a 32 MiB receipt. The core also limits row count and key count. If a run exceeds the budgets, audit separate cohorts with identical keys and stage definitions. Check and redact identifiers before sharing a receipt publicly.
+
+## Aggregate exports
+
+The [numeric stage summary](stage-summary.md) has its own format. Only full ledger receipts can be replayed with `verify`. The viewer checks that transition counts balance with adjacent stages before displaying retention. A balanced total alone cannot establish the identities or reasons behind it.
