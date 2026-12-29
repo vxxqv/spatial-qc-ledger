@@ -1,3 +1,5 @@
+import { stageSummary } from './summary.mjs';
+
 const MiB = 1024 * 1024;
 
 export const LEDGER_LIMITS = Object.freeze({
@@ -252,4 +254,9 @@ export function reconcile(stages, options = {}) {
     previous = current;
   }
   return { schemaVersion: 1, stages: stageRows, transitions, spots: [...spots.values()] };
+}
+
+/** Reconcile TSVs with the same checks as a full ledger, returning counts only. */
+export function summarize(stages, options = {}) {
+  return stageSummary(reconcile(stages, options));
 }

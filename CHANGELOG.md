@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Export counts-only stage summaries in JSON or TSV with the new `summary` command and `summarize` JavaScript API.
+- Distinguish returning members from uninterrupted retention and count documented versus missing reasons.
+- Check transition balances in the viewer and display retained pairs and net change together. Full receipts remain byte-compatible.
+
 ## 0.1.4
 
 - Verify native SpatialExperiment roster exports in CI using the pinned R package reference.

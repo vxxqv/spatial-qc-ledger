@@ -74,6 +74,12 @@ function readReport(text) {
     if (transition?.from !== stages[index].id || transition?.to !== stages[index + 1].id) {
       throw new Error("A transition does not match consecutive stages.");
     }
+    const { retained, exited, reentered, lateEntries, unknownExits, unknownReentries } = transition;
+    if (retained + exited !== stages[index].rows ||
+        retained + reentered + lateEntries !== stages[index + 1].rows ||
+        unknownExits > exited || unknownReentries > reentered) {
+      throw new Error("Transition totals and evidence must balance with stage counts.");
+    }
     return {
       from: transition.from,
       to: transition.to,
@@ -127,6 +133,11 @@ function renderTransition() {
     return block;
   });
   el("transition-metrics").replaceChildren(...items);
+  const [[, kept], [, lost], [, returned], [, added]] = transition.values;
+  const previous = kept + lost;
+  const change = returned + added - lost;
+  const retained = previous ? `${number.format(kept)} of ${number.format(previous)} retained` : "Empty preceding stage";
+  el("balance-summary").textContent = `${retained} · Net change ${change > 0 ? "+" : ""}${number.format(change)}`;
   const unknown = el("unknown-summary");
   const missing = transition.unknownExits || transition.unknownReentries;
   unknown.toggleAttribute("data-missing", Boolean(missing));

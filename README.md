@@ -11,7 +11,7 @@ Find the stage where each spatial spot first stopped appearing. Spatial QC Ledge
 Requires Node.js 22 or newer. The package has no runtime dependencies.
 
 ```sh
-npm install --global https://github.com/vxxqv/spatial-qc-ledger/releases/download/v0.1.3/spatial-qc-ledger-0.1.3.tgz
+npm install --global https://github.com/vxxqv/spatial-qc-ledger/releases/download/v0.2.0/spatial-qc-ledger-0.2.0.tgz
 spatial-qc-ledger --version
 ```
 
@@ -21,6 +21,8 @@ Download or clone the source at the same tag to use the bundled exports. From it
 spatial-qc-ledger audit --manifest examples/pipeline.json --output ledger.json
 spatial-qc-ledger verify --manifest examples/pipeline.json --report ledger.json
 ```
+
+To share counts without embedding spot IDs, use `spatial-qc-ledger summary --manifest examples/pipeline.json --format tsv`. Compare how many original pairs are present with how many stayed at every step. See [summary fields and worked example](docs/stage-summary.md).
 
 The example finds **6 → 5 → 4 → 2** spots across four synthetic stages. Two different slices use `spot-1` and the receipt keeps their histories distinct. The committed rosters and reasons were checked against an independent [base R replay](integrations/r/README.md) of the named filtering expressions. View the exact CLI receipt in the [browser example](https://vxxqv.github.io/spatial-qc-ledger/).
 

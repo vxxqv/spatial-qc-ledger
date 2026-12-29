@@ -85,6 +85,7 @@ label { display: block; margin-bottom: .23rem; color: var(--muted); font-size: .
 #transition-metrics > div { min-width: 0; padding: .65rem .6rem .55rem; border-top: 2px solid #b5c8de; background: var(--wash); }
 #transition-metrics dt { color: var(--muted); font-size: .77rem; font-weight: 620; }
 #transition-metrics dd { margin: .2rem 0 0; color: var(--accent); font: 650 clamp(1.2rem, 3vw, 1.65rem)/1.1 var(--mono); overflow-wrap: anywhere; }
+#balance-summary { margin: .7rem 0 0; color: var(--accent); font-size: .9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 #unknown-summary { margin-top: .6rem; color: var(--muted); font-size: .82rem; }
 #unknown-summary[data-missing] { padding: .45rem .55rem; color: var(--warn-ink); background: var(--warn-fill); }
 
